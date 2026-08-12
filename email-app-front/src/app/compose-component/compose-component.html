@@ -1,0 +1,27 @@
+<div class="compose-window">
+  <div class="compose-header">
+    <h3>New Email
+    <button class="btn-close" (click)="closeComposer()">X</button>
+    </h3>
+  </div>
+
+  <div class="compose-body">
+    <input type="text" [(ngModel)]="to" placeholder="To" />
+    <input type="text" [(ngModel)]="subject" placeholder="Subject" />
+    <textarea [(ngModel)]="body" placeholder="Compose your email here..."></textarea>
+  </div>
+
+  <div class="compose-footer">
+    <label for="priority">Priority:</label>
+    <select id="priority" [(ngModel)]="priority">
+      <option [value]="1">1</option>
+      <option [value]="2">2</option>
+      <option [value]="3">3</option>
+      <option [value]="4">4</option>
+    </select>
+
+    <input type="file" (change)="$event.target.files &&  onFilesSelected($event.target.files);" multiple/>
+
+    <button (click)="sendEmail()" [disabled]="!validSend()">Send</button>
+  </div>
+</div>

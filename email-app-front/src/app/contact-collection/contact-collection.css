@@ -1,0 +1,198 @@
+.contacts-container {
+  padding: 15px 0 15px 10px;
+  border-right: 1px solid #ddd;
+  background-color: #f7f9fc;
+  height: 100%;
+  box-sizing: border-box;
+}
+.contacts-list-view {
+  padding: 0;
+}
+
+.contacts-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.contacts-header h2 {
+  font-size: 14px;
+  font-weight: normal;
+  margin: 0;
+}
+
+.add-contact-btn {
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font-weight: 500;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.search-sort-controls {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+  padding-right: 10px;
+}
+
+.search-sort-controls input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+  font-size: 14px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+
+.search-sort-controls input[type="text"]:focus {
+  border-color: #1a73e8;
+  outline: none;
+}
+
+.sort-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sort-label {
+  font-size: 12px;
+  color: #757575;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.sort-select {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.contact-list {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-button {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 10px 10px;
+  margin: 2px 0;
+  color: #333;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.contact-button:hover {
+  background-color: #e9eef6;
+  color: #0066cc;
+}
+
+.contact-button.active {
+  background-color: #d1e3ff;
+  color: #004d99;
+  font-weight: bold;
+}
+
+
+.contact-name {
+  font-size: 16px;
+  padding-left: 10px;
+}
+
+.contact-input-form-view {
+  padding: 0;
+}
+
+.input-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: bold;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.save-button {
+  background: #1a73e8;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.save-button:disabled {
+  background: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+.contact-form-fields {
+  padding: 0 15px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.input-group input {
+  flex-grow: 1;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.remove-email-btn {
+  background: none;
+  border: none;
+  color: #757575;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.add-email-btn {
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  margin-top: 10px;
+}

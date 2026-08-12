@@ -1,0 +1,118 @@
+/* Contact details */
+.contact-actions-header {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.right-icons {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.arrow-icon, .edit-icon, .delete-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  font-size: 24px;
+  color: #000;
+}
+
+.contact-view h2 {
+  text-align: center;
+  font-size: 25px;
+}
+
+.email-section-display h3{
+  margin-top: 20px;
+  font-size: 20px;
+}
+
+/* Contact Edit Form */
+.contact-input-form-view {
+  padding: 0;
+}
+
+.input-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  margin-bottom: 10px;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 0 10px;
+}
+
+.form-title {
+  font-size: 18px;
+  font-weight: bold;
+  flex-grow: 1;
+  text-align: center;
+}
+
+.save-button {
+  background: #1a73e8;
+  color: white;
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.save-button:disabled {
+  background: #e0e0e0;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+.contact-form-fields {
+  padding: 0 15px;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 5px;
+}
+
+.input-group input {
+  flex-grow: 1;
+  padding: 10px 0;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.remove-email-btn {
+  background: none;
+  border: none;
+  color: #757575;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 5px;
+}
+
+.add-email-btn {
+  width: 100%;
+  padding: 10px 0;
+  background: none;
+  border: none;
+  color: #1a73e8;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  margin-top: 10px;
+}

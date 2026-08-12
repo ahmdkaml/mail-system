@@ -1,0 +1,189 @@
+.email-controls-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Pagination Footer Styles  */
+.email-pagination-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-top: 1px solid #e0e0e0;
+  background-color: #fcfcfc;
+  font-size: 14px;
+}
+
+.page-info-text {
+  color: #555;
+  font-weight: 500;
+}
+
+.pagination-buttons-group {
+  display: flex;
+  align-items: center;
+}
+
+.page-nav-button {
+  background-color: #f0f0f0;
+  color: #333;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s, border-color 0.2s;
+  min-width: 80px;
+}
+
+.page-nav-button:hover:not(:disabled) {
+  background-color: #e6e6e6;
+  border-color: #aaa;
+}
+
+.page-nav-button:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+  background-color: #fafafa;
+  border-color: #eee;
+}
+
+.page-nav-button.prev {
+  margin-right: 10px;
+}
+
+.page-nav-button.next {
+  margin-left: 10px;
+}
+
+
+.current-page-display {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  background-color: #fff;
+  border: 1px solid #1a73e8;
+  color: #1a73e8;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.bulk-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 10px 20px;
+  background-color: transparent;
+  border-bottom: none;
+  position: static;
+  top: auto;
+  z-index: auto;
+}
+
+.action-icon.ms-2 {
+    margin-left: 10px;
+}
+
+.select-all-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.selection-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+
+.bulk-action-icons-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Unified Style for Action Icons (Delete, Restore, Label) */
+.action-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #666;
+  padding: 5px;
+  border-radius: 4px;
+  transition: background-color 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  width: 30px;
+}
+
+.action-icon:hover {
+  background-color: #f0f0f0;
+  color: #0d6efd;
+}
+
+.action-icon .material-icons {
+  font-size: 20px;
+}
+
+.label-list-icon {
+  margin-left: 0;
+}
+
+.label-list {
+  position: absolute;
+  top: 35px;
+  right: 0px;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  padding: 5px 0;
+  min-width: 150px;
+}
+
+.label-list-item {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label-list-item:hover {
+  background-color: #f0f0f0;
+}
+
+.label-list-actions {
+  padding: 5px 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.label-list-actions button {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}
+
+.email-collection-body {
+    width: 100%;
+    box-sizing: border-box;
+    padding-top: 0;
+}

@@ -1,0 +1,99 @@
+import { Component, inject } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
+import { FormsModule } from '@angular/forms';
+import { LucideAngularModule, Mail, Lock, Eye, EyeOff } from 'lucide-angular';
+import { NgIf } from '@angular/common';
+import { of } from 'rxjs';
+import { RealService } from '../../real-service';
+
+@Component({
+  selector: 'app-login',
+  standalone: true,
+  imports: [FormsModule, RouterLink, LucideAngularModule, NgIf],
+  templateUrl: './login.html',
+})
+export class LoginComponent {
+  readonly MailIcon = Mail;
+  readonly LockIcon = Lock;
+  readonly EyeIcon = Eye;
+  readonly EyeOffIcon = EyeOff;
+
+  showPassword = false;
+  togglePassword() {
+    this.showPassword = !this.showPassword;
+  }
+
+  formData = { email: '', password: '' };
+  errors = { email: '', password: '' };
+  loading = false;
+  backendError = '';
+
+  private router = inject(Router);
+  private api = inject(RealService);
+
+  // Field validation on change
+  ngOnChange(field: string) {
+    this.validateField(field);
+  }
+
+  validateField(field: string) {
+    switch (field) {
+      case 'email':
+        const email = this.formData.email.trim();
+        if (!email) this.errors.email = 'Email is required';
+        else if (!/^[A-Za-z0-9.]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email))
+          this.errors.email = 'Invalid email format';
+        else this.errors.email = '';
+        break;
+      case 'password':
+        const password = this.formData.password;
+        if (!password) this.errors.password = 'Password is required';
+        else if (password.length < 3)
+          this.errors.password = 'Password cannot be too short';
+        else this.errors.password = '';
+        break;
+    }
+  }
+
+  validateForm() {
+    ['email', 'password'].forEach((f) => this.validateField(f));
+    return Object.values(this.errors).every((e) => e === '');
+  }
+
+  handleSubmit() {
+    if (!this.validateForm()) return;
+
+    this.loading = true;
+    this.backendError = '';
+
+    this.api.logInUser(this.formData.email, this.formData.password)
+    .then((data) => {
+      sessionStorage.setItem("userId", String(data.userId));
+      console.log(data);
+      console.log(sessionStorage.getItem("userId"));
+      of(true).subscribe(() => {
+      this.loading = false;
+      this.router.navigate(['/layout']);
+    });
+    })
+    .catch(() => {
+      alert("ERROR IN LOGGING IN. TRY AGAIN");
+      this.formData.email = "";
+      this.formData.password = "";
+      this.loading = false;
+    });
+
+    /*this.api.loginUser(this.formData).subscribe({
+      next: () => {
+        this.loading = false;
+        this.router.navigate(['/layout']);
+      },
+      error: (err) => {
+        this.loading = false;
+        this.backendError = err?.message || 'Invalid email or password';
+      },
+    });*/
+    // Fake successful login
+  }
+
+}

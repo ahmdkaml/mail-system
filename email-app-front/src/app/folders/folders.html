@@ -1,0 +1,65 @@
+<div class="folders-container">
+  <button (click)="onCreateEmail()" class="compose-button">Compose</button>
+
+  <div class="scrollable-list">
+    <div class="folder-list">
+      <button *ngFor="let folder of allFolders" (click)="onSelectFolder(folder)" class="folder-button"
+        [class.active]="activeFolder === folder">
+        {{ folder | titlecase }}
+      </button>
+    </div>
+
+    <hr>
+    <div class="labels-header">
+      <h3>Labels</h3>
+      <button (click)="onAddLabel()" class="add-label-button">+</button>
+    </div>
+
+    <div class="label-list">
+      <div *ngFor="let label of this.labels" class="label-item-wrapper">
+        <button (click)="onSelectLabel(label)" class="label-button" [class.active]="activeFolder === label.name">
+          {{ label.name }}
+        </button>
+
+        <button class="label-menu-button" (click)="onOpenLabelMenu($event, label)">⋮</button>
+
+        <div class="label-menu" *ngIf="activeLabelMenu === label.id" [style.top.px]="menuPosition.y"
+          [style.left.px]="menuPosition.x">
+          <button (click)="onRenameLabel(label)">Rename</button>
+          <button (click)="onDeleteLabel(label)">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="overlay" *ngIf="showLabelInput || showDeleteConfirm || showRenameInput">
+    <div class="label-input-container " *ngIf="showLabelInput && !showRenameInput">
+      <h3>new label</h3>
+      <input type="text" [(ngModel)]="newLabelName" placeholder="Enter Label Name">
+      <p *ngIf="labelErrorMessage" style="color: #ff4d4f; font-size: 12px; margin: 5px 0;">
+        {{ labelErrorMessage }}
+      </p>
+      <div class="label-input-buttons">
+        <button (click)="confirmAddLabel()">create</button>
+        <button (click)="cancelAddLabel()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="label-input-container " *ngIf="showRenameInput">
+      <h3>rename label</h3>
+      <input type="text" [(ngModel)]="renameLabelName" placeholder="Enter Label New Name">
+      <div class="label-input-buttons">
+        <button (click)="confirmRenameLabel()">Save</button>
+        <button (click)="cancelRenameLabel()">Cancel</button>
+      </div>
+    </div>
+
+    <div class="label-input-container delete-confirm-container" *ngIf="showDeleteConfirm">
+      <h3>Delete Label</h3>
+      <p>Are you sure you want to delete this label?</p>
+      <div class="delete-confirm-buttons">
+        <button (click)="confirmDeleteLabel()">Delete</button>
+        <button (click)="cancelDeleteLabel()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>

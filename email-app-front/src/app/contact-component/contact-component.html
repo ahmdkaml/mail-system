@@ -1,0 +1,43 @@
+<div *ngIf="contact " class="contact-display-card">
+  <div *ngIf="!isEditing" class="contact-view">
+    <header class="contact-actions-header">
+      <button (click)="undisplayContact()" class="arrow-icon"><span class="material-icons">arrow_back</span></button>
+      <div class="right-icons">
+        <button (click)="onEdit()" class="edit-icon"><span class="material-icons">edit</span></button>
+        <button (click)="deleteContact()" class="delete-icon"><span class="material-icons">delete</span></button>
+      </div>
+    </header>
+
+    <h2>{{ contact.name }}</h2>
+    <div class="email-section-display">
+      <h3>Emails:</h3>
+      <ul class="email-list">
+        <li *ngFor="let email of contact.emails">{{ email }}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="isEditing" class="contact-input-form-view">
+    <header class="input-form-header">
+      <button (click)="cancelEdit()" class="back-button">←</button>
+      <button (click)="confirmEdit()" class="save-button" [disabled]="!editName || noChanges()">Save</button>
+    </header>
+
+    <h3 class="form-title">Edit Contact</h3>
+
+    <div class="contact-form-fields">
+      <div class="input-group">
+        <input type="text" [(ngModel)]="editName" placeholder="Name" required>
+      </div>
+      <div class="email-section">
+        <div class="input-group" *ngFor="let email of editEmails; let i = index; trackBy: trackByIndex">
+          <input type="email" [(ngModel)]="editEmails[i]" placeholder="Email">
+          <button (click)="removeEmailField(i)" class="remove-email-btn">×</button>
+        </div>
+      </div>
+      <button (click)="addEmailField()" class="add-email-btn">
+        + Add email
+      </button>
+    </div>
+  </div>
+</div>

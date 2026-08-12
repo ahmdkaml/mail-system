@@ -1,0 +1,29 @@
+<div class="search-box d-flex flex-column mb-3">
+  <div class="input-group">
+    <input type="text" class="form-control" placeholder="Search mail..." [(ngModel)]="searchWord" />
+
+    <button class="btn btn-primary ms-2" (click)="search()">
+      Search
+    </button>
+    <button class="btn btn-secondary" type="button" (click)="toggleFilters()">
+      Filter
+    </button>
+  </div>
+
+  <div *ngIf="showFilters" class="card mt-2 p-3">
+    <div class="row g-2">
+      <div class="col-12">
+        <label class="form-label visually-hidden">From:</label>
+        <input type="text" class="form-control form-control-sm" placeholder="From" [(ngModel)]="filterFrom" />
+      </div>
+      <div class="col-12">
+        <label class="form-label visually-hidden">To:</label>
+        <input type="text" class="form-control form-control-sm" placeholder="To" [(ngModel)]="filterTo" />
+      </div>
+      <div class="col-12">
+        <label class="form-label visually-hidden">Subject:</label>
+        <input type="text" class="form-control form-control-sm" placeholder="Subject" [(ngModel)]="filterSubject" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+.email-item {
+  border-left: 4px solid #0d6efd;
+  background-color: #f8f9fa;
+  transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  position: relative;
+  z-index: 1;
+}
+
+.email-item.email-hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background-color: #e7f1ff;
+}
+
+.email-item button {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.5rem;
+}
+
+/* Styles for the label list */
+.label-list-icon {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: #666;
+  padding: 5px;
+  margin-left: 5px;
+}
+
+.label-list {
+  position: absolute;
+  top: 35px;
+  right: 15px;
+  background: white;
+  border: 1px solid #ccc;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1100;
+  padding: 5px 0;
+  min-width: 150px;
+}
+
+.label-list-item {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 8px 20px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.label-list-item:hover {
+  background-color: #f0f0f0;
+}
+
+.label-list-actions {
+  padding: 5px 10px;
+  border-top: 1px solid #eee;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.label-list-actions button {
+  font-size: 0.8rem;
+  padding: 5px 10px;
+}

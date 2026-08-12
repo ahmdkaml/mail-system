@@ -1,0 +1,66 @@
+<div class="contacts-container">
+  <div *ngIf="!showContactInput && !selectedContact" class="contacts-list-view">
+    <header class="contacts-header">
+      <h2>Contacts ({{ contacts.length }})</h2>
+      <button (click)="onAddContact()" class="add-contact-btn">
+        + Create contact
+      </button>
+    </header>
+
+    <div class="search-sort-controls">
+      <div class="mb-2">
+        <input type="text" class="search-input" placeholder="Search contacts by name..." #contactSearchInput
+          (input)="searchForContacts(contactSearchInput.value)" />
+      </div>
+
+      <div class="sort-group">
+        <span class="sort-label">Sort by:</span>
+        <div class="sort-select-container">
+          <select class="sort-select" #sortSelect (change)="onSortChanged(sortSelect.value)"
+            [ngModel]="currentSortStrategy">
+            <option value="default">Date Added (Newest)</option>
+            <option value="nameAsc">Name (A-Z)</option>
+            <option value="nameDesc">Name (Z-A)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <button *ngFor="let contact of contacts" (click)="selectContact(contact)" class="contact-button"
+        [class.active]="selectedContact === contact">
+        <span class="contact-name">{{ contact.name }}</span>
+      </button>
+    </ul>
+  </div>
+
+  <div *ngIf="showContactInput" class="contact-input-form-view">
+    <header class="input-form-header">
+      <button (click)="cancelAddContact()" class="back-button">←</button>
+      <button (click)="confirmAddContact()" class="save-button" [disabled]="!newContactName">Save</button>
+    </header>
+
+    <h3 class="form-title">New Contact</h3>
+
+    <div class="contact-form-fields">
+      <div class="input-group">
+        <input type="text" [(ngModel)]="newContactName" placeholder="Name" required>
+      </div>
+
+      <div class="email-section">
+        <div class="input-group" *ngFor="let email of newContactEmails; let i = index; trackBy: trackByIndex">
+          <input type="email" [(ngModel)]="newContactEmails[i]" placeholder="Email">
+          <button (click)="removeEmailField(i)" class="remove-email-btn">×</button>
+        </div>
+      </div>
+
+      <button (click)="addEmailField()" class="add-email-btn">
+        + Add email
+      </button>
+    </div>
+  </div>
+</div>
+
+<app-contact-component *ngIf="selectedContact" [contact]="selectedContact" (contactCleared)="handleContactCleared()"
+  (contactUpdated)="handleContactUpdated($event)" (contactDeleted)="handleContactDeleted($event)">
+</app-contact-component>

@@ -1,0 +1,76 @@
+<div class="email-controls-wrapper">
+  <app-sort (sortChanged)="onSortChanged($event)"></app-sort>
+  <app-search (searchEvent)="onSearch($event)"></app-search>
+  <div *ngIf="emails.length > 0" class="bulk-action-bar">
+    <div class="select-all-group">
+      <input type="checkbox" class="form-check-input select-all-checkbox"
+        [checked]="selectedEmailIds.size === emails.length && emails.length > 0"
+        [indeterminate]="selectedEmailIds.size > 0 && selectedEmailIds.size < emails.length"
+        (click)="onSelectAllToggle()">
+      <span class="selection-text">
+        {{ selectedEmailIds.size > 0 ? selectedEmailIds.size + ' selected' : 'Select All' }}
+      </span>
+    </div>
+
+    <button class="action-icon" title="Refresh" (click)="onRefreshEmails()">
+      <span class="material-icons">refresh</span>
+    </button>
+
+    <div *ngIf="selectedEmailIds.size > 0" class="bulk-action-icons-group">
+
+      <div style="position: relative; z-index: 1000;">
+        <button *ngIf="activeFolder !== 'TRASH'" class="label-list-icon action-icon" title="Labels" (click)="onBulkLabelListToggle()">
+          <span class="material-icons">label</span>
+        </button>
+
+        <div class="label-list" *ngIf="showBulkLabelList" (click)="$event.stopPropagation()">
+
+          <div class="label-list-item" *ngFor="let label of userLabels.slice(4)" (click)="toggleBulkPendingLabel(label.name)">
+            <span style="flex-grow: 1;">{{ label.name }}</span>
+            <input type="checkbox" [checked]="isBulkPendingLabelSelected(label.name)">
+          </div>
+
+          <div class="label-list-actions">
+            <button class="btn btn-sm btn-secondary"
+              (click)="cancelBulkLabelChanges(); $event.stopPropagation()">Cancel</button>
+            <button class="btn btn-sm btn-primary"
+              (click)="applyBulkLabelChanges(); $event.stopPropagation()">Apply</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="action-icon" title="Delete" (click)="onDeleteSelectedEmails()">
+        <span class="material-icons">delete</span>
+      </button>
+
+      <button *ngIf="activeFolder === 'TRASH'" class="action-icon" title="Restore" (click)="onRestoreSelectedEmails()">
+        <span class="material-icons">restore_from_trash</span>
+      </button>
+
+    </div>
+  </div>
+</div>
+
+<div class="email-collection w-100">
+  <app-email-item *ngFor="let email of emails" [email]="email" [activeFolder]="activeFolder"
+    [isSelected]="selectedEmailIds.has(email.id)" (emailSelected)="onEmailSelect($event)"
+    (selectionToggled)="onEmailSelectionToggle($event)" (labelsUpdated)="onLabelsUpdated()"
+    (labelsUpdated)="onLabelsUpdated()" (emailDeleted)="onEmailDelete(email)"
+    (permanentlyDeleteEmail)="onEmailPermanentDelete($event)" (restoreEmail)="onEmailRestore($event)">
+  </app-email-item>
+
+  <div *ngIf="totalPages > 1" class="email-pagination-footer">
+    <span class="page-info-text">
+      Showing Page {{ pageNumber }} of {{ totalPages }}
+    </span>
+    <div class="pagination-buttons-group">
+      <button class="page-nav-button prev" (click)="prevPage()" [disabled]="pageNumber === 1">
+        Previous
+      </button>
+      <span class="current-page-display">{{ pageNumber }}</span>
+      <button class="page-nav-button next" (click)="nextPage()" [disabled]="pageNumber === totalPages">
+        Next
+      </button>
+    </div>
+  </div>
+</div>

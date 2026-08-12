@@ -1,0 +1,74 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    <div class="card shadow-sm p-4" style="max-width: 400px; width: 100%;">
+        <div class="text-center mb-4">
+            <h1 class="text-primary mb-1">2b3tly</h1>
+        </div>
+
+        <h2 class="h4 text-center text-dark mb-4">Sign Up</h2>
+
+        <form (ngSubmit)="handleSubmit()">
+            <!-- Full Name -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Full Name</label>
+                <div class="input-group">
+                    <lucide-icon [img]="UserIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+                    <input type="text" class="form-control" placeholder="John Doe" [(ngModel)]="formData.name" (ngModelChange)="ngOnChange('name')" name="name" required>
+                </div>
+                <div *ngIf="errors.name" class="text-danger small mt-1">{{ errors.name }}</div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Email</label>
+                <div class="input-group">
+                    <lucide-icon [img]="MailIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+                    <input type="email" class="form-control" placeholder="your@email.com" [(ngModel)]="formData.email" (ngModelChange)="ngOnChange('email')" name="email" required>
+                </div>
+                <div *ngIf="errors.email" class="text-danger small mt-1">{{ errors.email }}</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                    <lucide-icon [img]="LockIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+
+                    <input [type]="showPassword ? 'text' : 'password'" class="form-control" placeholder="Create a password" [(ngModel)]="formData.password" (ngModelChange)="ngOnChange('password')" name="password" required>
+                    <button type="button" class="btn btn-outline-secondary" (click)="togglePassword()">
+            <lucide-icon [img]="showPassword ? EyeOffIcon : EyeIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+          </button>
+                </div>
+                <div *ngIf="errors.password" class="text-danger small mt-1">{{ errors.password }}</div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Confirm Password</label>
+                <div class="input-group">
+                    <lucide-icon [img]="LockIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+
+                    <input [type]="showConfirmPassword ? 'text' : 'password'" class="form-control" placeholder="Confirm password" [(ngModel)]="formData.confirmPassword" (ngModelChange)="ngOnChange('confirmPassword')" name="confirmPassword" required>
+                    <button type="button" class="btn btn-outline-secondary" (click)="toggleConfirmPassword()">
+            <lucide-icon [img]="showConfirmPassword ? EyeOffIcon : EyeIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+          </button>
+                </div>
+                <div *ngIf="errors.confirmPassword" class="text-danger small mt-1">{{ errors.confirmPassword }}</div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+        {{ loading ? 'Creating Account...' : 'Create Account' }}
+      </button>
+
+            <div *ngIf="success" class="text-success text-center mt-2">Account created successfully!</div>
+            <div *ngIf="backendError" class="text-danger text-center mt-2">{{ backendError }}</div>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="text-secondary mb-1">
+                Already have an account?
+                <button routerLink="/login" class="btn btn-link p-0">Log In</button>
+            </p>
+        </div>
+    </div>
+</div>

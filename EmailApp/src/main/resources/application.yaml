@@ -1,0 +1,31 @@
+# spring:
+#   datasource:
+#     url: jdbc:h2:mem:maildb
+#     username: sa
+#     password:
+#     driverClassName: org.h2.Driver
+
+#   jpa:
+#     hibernate:
+#       ddl-auto: update   # or create-drop if you want full reset each restart
+#     show-sql: true
+
+#   h2:
+#     console:
+#       enabled: true
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/maildb         # File database stored in /data/maildb.mv.db
+    username: sa
+    password:
+    driverClassName: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop  # update                    # <— Keeps tables and data
+    show-sql: true                          # <— Shows SQL in console for debugging
+
+  h2:
+    console:
+      enabled: true                         # <— You can open DB in browser
+      path: /h2-console                     # URL: http://localhost:8080/h2-console

@@ -1,0 +1,89 @@
+<div class="d-flex w-100 vh-100">
+
+  <div class="sidebar-wrapper">
+    <div class="sidebar-tabs">
+      <button (click)="setActiveView('folders')" [class.active]="activeView === 'folders'">
+        Folders
+      </button>
+      <button (click)="setActiveView('contacts')" [class.active]="activeView === 'contacts'">
+        Contacts
+      </button>
+    </div>
+
+    <div class="sliding-container" [class.shift-right]="activeView === 'contacts'">
+
+      <div class="view-panel folders-panel">
+        <app-folders
+        [activeFolder]="activeFolder"
+        (folderChange)="onFolderSelected($event)"
+        (createEmail)="composeEmail()"
+        (labelsChanged)="onLabelsChanged()">
+        </app-folders>
+      </div>
+
+      <div class="view-panel contacts-panel">
+        <div class="contacts-wrapper">
+
+          <div class="contacts-list-area">
+            <app-contact-collection [selectedContact]="selectedContact" (contactSelected)="onContactSelected($event)">
+            </app-contact-collection>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <div class="content-area">
+    <div class="layout container w-100">
+      <!-- Email List Full Width -->
+      <app-email-collection [activeFolder]="activeFolder" [refreshKey]="emailListRefreshKey" (emailSelected)="openEmail($event)"></app-email-collection>
+
+      <!-- Popup Email Modal -->
+       @if(activeFolder !== "DRAFTS"){
+      <div class="email-modal" *ngIf="selectedEmail && activeFolder !== 'DRAFTS'">
+        <div class="email-modal-overlay" (click)="closeEmail()"></div>
+        <div class="email-modal-content card p-4">
+          <button class="btn-close float-end" (click)="closeEmail()"></button>
+          <h3 class="text-primary">{{ selectedEmail.subject }}</h3>
+          <p><strong>From:</strong> {{ selectedEmail.from }}</p>
+          <p><strong>To:</strong> {{ selectedEmail.to.join(', ') }}</p>
+          <p><strong>Date:</strong> {{ selectedEmail.date | date:'short' }}</p>
+          <hr>
+          <pre>{{ selectedEmail.emailBody }}</pre>
+          @for (item of selectedEmail.attachments; track $index) {
+         <button (click)="download(item)">download {{item}}</button>
+         <!-- Example of a link that forces a download -->
+          }
+        <embed [src]="attach | pipeFilePreviewer" [type]="attachType" width="500" height="300">
+        </div>
+      </div>
+    }
+    @if(activeFolder === "DRAFTS"){
+      <div class="email-modal" *ngIf="selectedEmail && activeFolder === 'DRAFTS'">
+        <div class="email-modal-overlay" (click)="closeEmail()"></div>
+        <div class="email-modal-content card p-4">
+          <button class="btn-close float-end" (click)="closeEmail()"></button>
+          <form method="PUT" >
+            <label>from</label>
+            <input type="text" name="from" [(ngModel)]="selectedEmail.from">
+            <hr>
+            <label>to</label>
+            <input type="text" name="to" [(ngModel)]="to">
+            <hr>
+            <label>subject</label>
+            <input type="text" name="subject" [(ngModel)]="selectedEmail.subject">
+            <hr>
+            <label>body</label>
+            <input type="text" name="body" [(ngModel)]="selectedEmail.emailBody">
+            <hr>
+            <button (click)="edit()">EDIT</button>
+            <button (click)="sendDraft()">send</button>
+          </form>
+        </div>
+      </div>
+    }
+    </div>
+  </div>
+</div>
+
+<app-compose-component *ngIf="isComposing" (closeCompose)="closeCompose($event)"></app-compose-component>

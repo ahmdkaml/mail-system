@@ -1,0 +1,82 @@
+.compose-window {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 500px;
+  height: 400px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+
+.compose-header {
+  background-color: #f5f5f5;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+  font-weight: bold;
+}
+
+.btn-close {
+  float: right;
+  font-weight: bold;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: black;
+}
+.btn-close:hover {
+  color: red;
+}
+
+.compose-body {
+  padding: 10px;
+}
+
+.compose-body input,
+.compose-body textarea{
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+.compose-body textarea {
+  height: 150px;
+  resize: vertical;
+}
+
+.compose-footer {
+  text-align: right;
+}
+
+.compose-footer input[type="file"] {
+  margin-right: 10px;
+}
+
+.compose-footer select {
+  margin-right: 10px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.compose-footer button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  margin: 5px 5px;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.compose-footer button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

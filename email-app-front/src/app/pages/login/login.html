@@ -1,0 +1,49 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center bg-light p-3">
+    <div class="card shadow-sm p-4" style="max-width: 400px; width: 100%;">
+        <div class="text-center mb-4">
+            <h1 class="text-primary mb-1">2b3tly</h1>
+        </div>
+
+        <h2 class="h4 text-center text-dark mb-4">Log In</h2>
+
+        <form (ngSubmit)="handleSubmit()">
+            <!-- Email -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Email</label>
+                <div class="input-group">
+                    <lucide-icon [img]="MailIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+
+                    <input type="email" class="form-control" placeholder="your@email.com" [(ngModel)]="formData.email" (ngModelChange)="ngOnChange('email')" name="email" required />
+                </div>
+                <div *ngIf="errors.email" class="text-danger small mt-1">{{ errors.email }}</div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3 position-relative">
+                <label class="form-label">Password</label>
+                <div class="input-group">
+                    <lucide-icon [img]="LockIcon" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></lucide-icon>
+
+                    <input [type]="showPassword ? 'text' : 'password'" class="form-control" placeholder="Enter your password" [(ngModel)]="formData.password" (ngModelChange)="ngOnChange('password')" name="password" required />
+                    <button type="button" class="btn btn-outline-secondary" (click)="togglePassword()">
+              <lucide-icon [img]="showPassword ? EyeOffIcon : EyeIcon" class="w-5 h-5"></lucide-icon>
+          </button>
+                </div>
+                <div *ngIf="errors.password" class="text-danger small mt-1">{{ errors.password }}</div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="loading">
+        {{ loading ? 'Logging In...' : 'Log In' }}
+      </button>
+            <div *ngIf="backendError" class="text-danger text-center mt-2">{{ backendError }}</div>
+        </form>
+
+        <div class="text-center mt-3">
+            <p class="text-secondary mb-1">
+                Don't have an account?
+                <button routerLink="/register" class="btn btn-link p-0">Sign Up</button>
+            </p>
+        </div>
+    </div>
+</div>
